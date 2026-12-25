@@ -128,14 +128,14 @@ enum HealthSample: Sendable {
     }
 
     var fingerprint: String {
-        let metadata = metadata.keys.sorted().map { key in "\(key)=\(metadata[key] ?? "")" }.joined(separator: ";")
+        let metadataString = metadata.keys.sorted().map { key in "\(key)=\(metadata[key] ?? "")" }.joined(separator: ";")
         switch self {
         case .quantity(let sample):
-            return "q|\(sample.kind.rawValue)|\(sample.value)|\(sample.unit.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(metadata)"
+            return "q|\(sample.kind.rawValue)|\(sample.value)|\(sample.unit.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(metadataString)"
         case .sleep(let sample):
-            return "s|\(sample.stage.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(metadata)"
+            return "s|\(sample.stage.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(metadataString)"
         case .workout(let sample):
-            return "w|\(sample.kind.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(sample.totalEnergyKilocalories ?? -1)|\(sample.totalDistanceMeters ?? -1)|\(metadata)"
+            return "w|\(sample.kind.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(sample.totalEnergyKilocalories ?? -1)|\(sample.totalDistanceMeters ?? -1)|\(metadataString)"
         }
     }
 }
