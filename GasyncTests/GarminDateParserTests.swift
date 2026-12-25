@@ -5,7 +5,7 @@ final class GarminDateParserTests: XCTestCase {
     func testParsesGMTTimestampWithoutOffsetAsUTC() throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-        let expected = calendar.date(from: DateComponents(year: 2026, month: 8, day: 10, hour: 9, minute: 47, second: 59))
+        let expected = calendar.date(from: DateComponents(year: 2026, month: 8, day: 10, hour: 9, minute: 47, second: 59))?.addingTimeInterval(0.031)
         let actual = GarminDateParser.parse("2026-08-10T09:47:59.031")
         XCTAssertEqual(actual?.timeIntervalSince1970 ?? 0, expected?.timeIntervalSince1970 ?? -1, accuracy: 0.001)
     }

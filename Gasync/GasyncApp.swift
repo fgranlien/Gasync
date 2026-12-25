@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 @main
@@ -7,9 +8,11 @@ struct GasyncApp: App {
     init() {
         let dependencies = AppDependencies()
         _viewModel = StateObject(wrappedValue: SyncViewModel(dependencies: dependencies))
-        let background = BackgroundSyncManager(dependencies: dependencies)
-        background.register()
-        background.schedule()
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            let background = BackgroundSyncManager(dependencies: dependencies)
+            background.register()
+            background.schedule()
+        }
     }
 
     var body: some Scene {
