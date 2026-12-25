@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: xcode-27
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Validate project
+        run: |
+          xcodebuild -version
+          python3 scripts/validate_project.py
+      - name: Select iPhone simulator
+        run: |
+          destination=$(xcrun simctl list devices available --json | python3 -c 'import json, sys; data = json.load(sys.stdin); devices = [device for runtime in data["devices"].values() for device in runtime if device["isAvailable"] and device["name"].startswith("iPhone")]; assert devices, "No available iPhone simulator"; print("platform=iOS Simulator,id=" + devices[0]["udid"])')
+          echo "destination=$destination" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          xcodebuild -project Gasync.xcodeproj -scheme Gasync -destination "$destination" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO test

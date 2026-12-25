@@ -1,0 +1,454 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CC0000000000000000000001 /* GasyncApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* GasyncApp.swift */; };
+		CC0000000000000000000003 /* GarminDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* GarminDateParser.swift */; };
+		CC0000000000000000000004 /* GarminModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* GarminModels.swift */; };
+		CC0000000000000000000005 /* HealthMetadataKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* HealthMetadataKey.swift */; };
+		CC0000000000000000000006 /* HealthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* HealthModels.swift */; };
+		CC0000000000000000000007 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* AppDependencies.swift */; };
+		CC0000000000000000000008 /* BackgroundSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* BackgroundSyncManager.swift */; };
+		CC0000000000000000000009 /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000009 /* CredentialStore.swift */; };
+		CC0000000000000000000010 /* GarminPersonalAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000010 /* GarminPersonalAPIClient.swift */; };
+		CC0000000000000000000011 /* HealthDataMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* HealthDataMapper.swift */; };
+		CC0000000000000000000012 /* HealthKitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000012 /* HealthKitStore.swift */; };
+		CC0000000000000000000013 /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* SyncEngine.swift */; };
+		CC0000000000000000000014 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000014 /* ContentView.swift */; };
+		CC0000000000000000000015 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* SettingsView.swift */; };
+		CC0000000000000000000016 /* SyncViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000016 /* SyncViewModel.swift */; };
+		CC0000000000000000000017 /* GarminDateParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000017 /* GarminDateParserTests.swift */; };
+		CC0000000000000000000018 /* GarminPersonalAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000018 /* GarminPersonalAPIClientTests.swift */; };
+		CC0000000000000000000019 /* HealthDataMapperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000019 /* HealthDataMapperTests.swift */; };
+		CC0000000000000000000020 /* SyncEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000020 /* SyncEngineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		GG0000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000002;
+			remoteInfo = Gasync;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* GasyncApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GasyncApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* GarminDateParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminDateParser.swift; sourceTree = "<group>"; };
+		BB0000000000000000000004 /* GarminModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminModels.swift; sourceTree = "<group>"; };
+		BB0000000000000000000005 /* HealthMetadataKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetadataKey.swift; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* HealthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthModels.swift; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* AppDependencies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDependencies.swift; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* BackgroundSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSyncManager.swift; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		BB0000000000000000000010 /* GarminPersonalAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminPersonalAPIClient.swift; sourceTree = "<group>"; };
+		BB0000000000000000000011 /* HealthDataMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataMapper.swift; sourceTree = "<group>"; };
+		BB0000000000000000000012 /* HealthKitStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitStore.swift; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngine.swift; sourceTree = "<group>"; };
+		BB0000000000000000000014 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB0000000000000000000016 /* SyncViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncViewModel.swift; sourceTree = "<group>"; };
+		BB0000000000000000000017 /* GarminDateParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminDateParserTests.swift; sourceTree = "<group>"; };
+		BB0000000000000000000018 /* GarminPersonalAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarminPersonalAPIClientTests.swift; sourceTree = "<group>"; };
+		BB0000000000000000000019 /* HealthDataMapperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDataMapperTests.swift; sourceTree = "<group>"; };
+		BB0000000000000000000020 /* SyncEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngineTests.swift; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* Gasync.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gasync.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000005 /* GasyncTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cunit-test-bundle; includeInIndex = 0; path = GasyncTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DD0000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000010 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000012 /* Gasync */,
+				AA0000000000000000000016 /* GasyncTests */,
+				AA0000000000000000000011 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000011 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000004 /* Gasync.app */,
+				AA0000000000000000000005 /* GasyncTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000012 /* Gasync */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000013 /* Models */,
+				AA0000000000000000000014 /* Services */,
+				AA0000000000000000000015 /* Views */,
+				BB0000000000000000000001 /* GasyncApp.swift */,
+				BB0000000000000000000002 /* Info.plist */,
+			);
+			path = Gasync;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000013 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000003 /* GarminDateParser.swift */,
+				BB0000000000000000000004 /* GarminModels.swift */,
+				BB0000000000000000000005 /* HealthMetadataKey.swift */,
+				BB0000000000000000000006 /* HealthModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000014 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000007 /* AppDependencies.swift */,
+				BB0000000000000000000008 /* BackgroundSyncManager.swift */,
+				BB0000000000000000000009 /* CredentialStore.swift */,
+				BB0000000000000000000010 /* GarminPersonalAPIClient.swift */,
+				BB0000000000000000000011 /* HealthDataMapper.swift */,
+				BB0000000000000000000012 /* HealthKitStore.swift */,
+				BB0000000000000000000013 /* SyncEngine.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000015 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000014 /* ContentView.swift */,
+				BB0000000000000000000015 /* SettingsView.swift */,
+				BB0000000000000000000016 /* SyncViewModel.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000016 /* GasyncTests */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000017 /* GarminDateParserTests.swift */,
+				BB0000000000000000000018 /* GarminPersonalAPIClientTests.swift */,
+				BB0000000000000000000019 /* HealthDataMapperTests.swift */,
+				BB0000000000000000000020 /* SyncEngineTests.swift */,
+			);
+			path = GasyncTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000002 /* Gasync */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF0000000000000000000002 /* Build configuration list for PBXNativeTarget "Gasync" */;
+			buildPhases = (
+				DD0000000000000000000001 /* Sources */,
+				DD0000000000000000000002 /* Frameworks */,
+				DD0000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gasync;
+			productName = Gasync;
+			productReference = AA0000000000000000000004 /* Gasync.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA0000000000000000000003 /* GasyncTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF0000000000000000000003 /* Build configuration list for PBXNativeTarget "GasyncTests" */;
+			buildPhases = (
+				DD0000000000000000000004 /* Sources */,
+				DD0000000000000000000005 /* Frameworks */,
+				DD0000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				GG0000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = GasyncTests;
+			productName = GasyncTests;
+			productReference = AA0000000000000000000005 /* GasyncTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					AA0000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = { enabled = 1; };
+							com.apple.HealthKit = { enabled = 1; };
+						};
+					};
+					AA0000000000000000000003 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = AA0000000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = FF0000000000000000000001 /* Build configuration list for PBXProject "Gasync" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000000000000010;
+			productRefGroup = AA0000000000000000000011 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000002 /* Gasync */,
+				AA0000000000000000000003 /* GasyncTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DD0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DD0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000001 /* GasyncApp.swift in Sources */,
+				CC0000000000000000000003 /* GarminDateParser.swift in Sources */,
+				CC0000000000000000000004 /* GarminModels.swift in Sources */,
+				CC0000000000000000000005 /* HealthMetadataKey.swift in Sources */,
+				CC0000000000000000000006 /* HealthModels.swift in Sources */,
+				CC0000000000000000000007 /* AppDependencies.swift in Sources */,
+				CC0000000000000000000008 /* BackgroundSyncManager.swift in Sources */,
+				CC0000000000000000000009 /* CredentialStore.swift in Sources */,
+				CC0000000000000000000010 /* GarminPersonalAPIClient.swift in Sources */,
+				CC0000000000000000000011 /* HealthDataMapper.swift in Sources */,
+				CC0000000000000000000012 /* HealthKitStore.swift in Sources */,
+				CC0000000000000000000013 /* SyncEngine.swift in Sources */,
+				CC0000000000000000000014 /* ContentView.swift in Sources */,
+				CC0000000000000000000015 /* SettingsView.swift in Sources */,
+				CC0000000000000000000016 /* SyncViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD0000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC0000000000000000000017 /* GarminDateParserTests.swift in Sources */,
+				CC0000000000000000000018 /* GarminPersonalAPIClientTests.swift in Sources */,
+				CC0000000000000000000019 /* HealthDataMapperTests.swift in Sources */,
+				CC0000000000000000000020 /* SyncEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		GG0000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000002 /* Gasync */;
+			targetProxy = GG0000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EE0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EE0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Gasync/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.Gasync;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Gasync/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.Gasync;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EE0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.GasyncTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Gasync.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Gasync";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.GasyncTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Gasync.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Gasync";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FF0000000000000000000001 /* Build configuration list for PBXProject "Gasync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000001 /* Debug */,
+				EE0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF0000000000000000000002 /* Build configuration list for PBXNativeTarget "Gasync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000003 /* Debug */,
+				EE0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF0000000000000000000003 /* Build configuration list for PBXNativeTarget "GasyncTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000005 /* Debug */,
+				EE0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000001 /* Project object */;
+}
