@@ -54,6 +54,8 @@ if 'PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.Gasync;' not in project:
     errors.append("Uventet bundle identifier")
 if "IPHONEOS_DEPLOYMENT_TARGET = 27.0;" not in project:
     errors.append("Prosjektet må targete iOS 27")
+if project.count("SDKROOT = iphoneos;") != 2:
+    errors.append("Debug og Release må bruke iOS SDK")
 
 for path in [root / "README.md", root / "Gasync/Info.plist", *app_sources, *test_sources]:
     text = path.read_text(encoding="utf-8")
