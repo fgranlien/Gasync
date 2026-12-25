@@ -200,9 +200,9 @@ struct HealthDataMapper: Sendable {
         let heartRateIndex = descriptors.first { ($0.key ?? "").lowercased().contains("heartrate") }?.index
 
         for row in heartRate.heartRateValues ?? [] {
-            guard let value = value(at: heartRateIndex, in: row)?.doubleValue,
+            guard let value = garminValue(at: heartRateIndex, in: row)?.doubleValue,
                   value > 0,
-                  let timestamp = value(at: timestampIndex, in: row)?.dateValue else {
+                  let timestamp = garminValue(at: timestampIndex, in: row)?.dateValue else {
                 continue
             }
             samples.append(.quantity(HealthQuantitySample(
@@ -228,9 +228,9 @@ struct HealthDataMapper: Sendable {
         var samples: [HealthSample] = []
 
         for row in spO2.spO2SingleValues ?? [] {
-            guard let value = value(at: valueIndex, in: row)?.doubleValue,
+            guard let value = garminValue(at: valueIndex, in: row)?.doubleValue,
                   value > 0,
-                  let timestamp = value(at: timestampIndex, in: row)?.dateValue else {
+                  let timestamp = garminValue(at: timestampIndex, in: row)?.dateValue else {
                 continue
             }
             let fraction = value > 1 ? value / 100 : value
@@ -324,7 +324,7 @@ struct HealthDataMapper: Sendable {
         return .other
     }
 
-    private func value(at index: Int?, in row: [GarminValue]) -> GarminValue? {
+    private func garminValue(at index: Int?, in row: [GarminValue]) -> GarminValue? {
         guard let index, index >= 0, index < row.count else { return nil }
         return row[index]
     }

@@ -124,30 +124,18 @@ actor HealthKitStore: HealthDataStore {
     }
 
     private func save(objects: [HKSample]) async throws {
-        try await withCheckedThrowingContinuation<Void, Error> { continuation in
-            store.save(objects) { success, error in
-                if let error {
-                    continuation.resume(throwing: HealthStoreError.operationFailed(error.localizedDescription))
-                } else if success {
-                    continuation.resume()
-                } else {
-                    continuation.resume(throwing: HealthStoreError.operationFailed("Kunne ikke skrive til Apple Helse."))
-                }
-            }
+        do {
+            try await store.save(objects as [HKObject])
+        } catch {
+            throw HealthStoreError.operationFailed(error.localizedDescription)
         }
     }
 
     private func delete(objects: [HKSample]) async throws {
-        try await withCheckedThrowingContinuation<Void, Error> { continuation in
-            store.delete(objects) { success, error in
-                if let error {
-                    continuation.resume(throwing: HealthStoreError.operationFailed(error.localizedDescription))
-                } else if success {
-                    continuation.resume()
-                } else {
-                    continuation.resume(throwing: HealthStoreError.operationFailed("Kunne ikke oppdatere eldre Gasync-prøver."))
-                }
-            }
+        do {
+            try await store.delete(objects as [HKObject])
+        } catch {
+            throw HealthStoreError.operationFailed(error.localizedDescription)
         }
     }
 
