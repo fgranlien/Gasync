@@ -128,7 +128,7 @@ enum HealthSample: Sendable {
     }
 
     var fingerprint: String {
-        let metadata = metadata.keys.sorted().map { "\($0)=\(metadata[$0] ?? "")" }.joined(separator: ";")
+        let metadata = metadata.keys.sorted().map { key in "\(key)=\(metadata[key] ?? "")" }.joined(separator: ";")
         switch self {
         case .quantity(let sample):
             return "q|\(sample.kind.rawValue)|\(sample.value)|\(sample.unit.rawValue)|\(sample.start.timeIntervalSince1970)|\(sample.end.timeIntervalSince1970)|\(metadata)"
