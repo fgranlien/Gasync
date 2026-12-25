@@ -51,7 +51,7 @@ Statisk prosjektvalidering uten Xcode:
 python3 scripts/validate_project.py
 ```
 
-GitHub Actions kjører samme validator samt `xcodebuild test` på `xcode-27`-runneren for pushes og pull requests. Workflowen ligger i `.github/workflows/ci.yml`.
+GitHub Actions kjører samme validator samt `xcodebuild test` på `macos-26`-runneren med Xcode 27 for pushes og pull requests. Workflowen ligger i `.github/workflows/ci.yml`.
 
 ## Arkitektur
 
