@@ -10,11 +10,13 @@ final class SyncViewModel: ObservableObject {
     @Published var selectedDays: Int
 
     let dependencies: AppDependencies
+    let supportsHRV: Bool
     private let defaults: UserDefaults
     private static let daysKey = "Gasync.selectedDays"
 
     init(dependencies: AppDependencies = AppDependencies(), defaults: UserDefaults = .standard) {
         self.dependencies = dependencies
+        self.supportsHRV = HealthKitCapabilities.supportsRMSSD
         self.defaults = defaults
         let storedDays = defaults.integer(forKey: Self.daysKey)
         self.selectedDays = [1, 7, 30, 90].contains(storedDays) ? storedDays : 7

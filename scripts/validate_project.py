@@ -52,10 +52,13 @@ if background_id and background_id[0] not in background_source:
     errors.append("Background-identifikator er ikke lik i Info.plist og Swift-kilde")
 if 'PRODUCT_BUNDLE_IDENTIFIER = no.fgranlien.Gasync;' not in project:
     errors.append("Uventet bundle identifier")
-if "IPHONEOS_DEPLOYMENT_TARGET = 27.0;" not in project:
-    errors.append("Prosjektet må targete iOS 27")
+if "IPHONEOS_DEPLOYMENT_TARGET = 26.0;" not in project:
+    errors.append("Prosjektet må targete iOS 26")
 if project.count("SDKROOT = iphoneos;") != 2:
     errors.append("Debug og Release må bruke iOS SDK")
+healthkit_source = (root / "Gasync/Services/HealthKitStore.swift").read_text(encoding="utf-8")
+if ".heartRateVariabilityRMSSD" in healthkit_source:
+    errors.append("RMSSD må slås opp via rå identifikator for Xcode 26-kompatibilitet")
 
 for path in [root / "README.md", root / "Gasync/Info.plist", *app_sources, *test_sources]:
     text = path.read_text(encoding="utf-8")

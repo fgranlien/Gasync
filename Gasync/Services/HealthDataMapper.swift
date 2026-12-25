@@ -3,10 +3,12 @@ import Foundation
 struct HealthDataMapper: Sendable {
     let calendar: Calendar
     let now: Date
+    let includeHRV: Bool
 
-    init(calendar: Calendar = .current, now: Date = Date()) {
+    init(calendar: Calendar = .current, now: Date = Date(), includeHRV: Bool = true) {
         self.calendar = calendar
         self.now = now
+        self.includeHRV = includeHRV
     }
 
     func map(_ data: GarminSyncData) -> [HealthSample] {
@@ -135,6 +137,7 @@ struct HealthDataMapper: Sendable {
     }
 
     private func mapHRV(_ chart: GarminHRVChart) -> [HealthSample] {
+        guard includeHRV else { return [] }
         let day = chart.hrvSummary?.calendarDate ?? chart.startTimestampGMT.map { String($0.prefix(10)) } ?? "unknown"
         let readings = chart.hrvReadings ?? []
         var samples: [HealthSample] = []

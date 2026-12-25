@@ -7,11 +7,24 @@ on:
 
 jobs:
   test:
-    runs-on: xcode-27
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Xcode 26 / iOS 26 (Intel)
+            runs-on: macos-26-intel
+            xcode-path: /Applications/Xcode_26.6.app/Contents/Developer
+          - name: Xcode 27 / iOS 27
+            runs-on: xcode-27
+            xcode-path: /Applications/Xcode_27.1.app/Contents/Developer
+    runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+      - name: Select Xcode
+        run: sudo xcode-select -s "${{ matrix.xcode-path }}"
       - name: Validate project
         run: |
           xcodebuild -version

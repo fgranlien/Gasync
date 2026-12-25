@@ -52,6 +52,6 @@ struct AppDependencies: Sendable {
     }
 
     func makeSyncEngine() -> SyncEngine {
-        SyncEngine(client: client, healthStore: healthStore)
+        SyncEngine(client: client, healthStore: healthStore, includeHRV: HealthKitCapabilities.supportsRMSSD)
     }
 }

@@ -3,12 +3,14 @@ import Foundation
 struct SyncEngine: Sendable {
     let client: any GarminDataClient
     let healthStore: any HealthDataStore
+    let includeHRV: Bool
     let calendar: Calendar
     let now: @Sendable () -> Date
 
-    init(client: any GarminDataClient, healthStore: any HealthDataStore, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(client: any GarminDataClient, healthStore: any HealthDataStore, includeHRV: Bool = true, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { Date() }) {
         self.client = client
         self.healthStore = healthStore
+        self.includeHRV = includeHRV
         self.calendar = calendar
         self.now = now
     }
@@ -50,12 +52,14 @@ struct SyncEngine: Sendable {
             } catch {
                 try record(error, metric: "Søvn", date: date, issues: &issues)
             }
-            do {
-                if let value = try await client.fetchHRV(date: date) {
-                    data.hrv.append(value)
+            if includeHRV {
+                do {
+                    if let value = try await client.fetchHRV(date: date) {
+                        data.hrv.append(value)
+                    }
+                } catch {
+                    try record(error, metric: "HRV", date: date, issues: &issues)
                 }
-            } catch {
-                try record(error, metric: "HRV", date: date, issues: &issues)
             }
             do {
                 if let value = try await client.fetchHeartRate(date: date) {
@@ -97,7 +101,7 @@ struct SyncEngine: Sendable {
         }
 
         try Task.checkCancellation()
-        let samples = HealthDataMapper(calendar: calendar, now: now()).map(data)
+        let samples = HealthDataMapper(calendar: calendar, now: now(), includeHRV: includeHRV).map(data)
         let saveResult = try await healthStore.save(samples)
         return SyncResult(fetchedSampleCount: samples.count, saveResult: saveResult, issues: issues, completedAt: now())
     }

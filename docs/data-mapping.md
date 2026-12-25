@@ -8,7 +8,7 @@
 | Aktive kalorier | `activeEnergyBurned` | `burnedActive`, ikke total eller BMR |
 | Hvilepuls | `restingHeartRate` | Detaljert døgnendpoint overstyrer sammendraget ved samme dato |
 | Pulsmålinger | `heartRate` | Tidsstemplede rader fra `dailyHeartRate` |
-| HRV | `heartRateVariabilityRMSSD` | iOS 27; individuelle målinger, eller nattens gjennomsnitt når målinger mangler |
+| HRV | `heartRateVariabilityRMSSD` | Bare når RMSSD er tilgjengelig, normalt iOS 27; individuelle målinger eller nattens gjennomsnitt. Ellers hoppes HRV over |
 | Søvn | `sleepAnalysis` | `inBed` for hele vinduet og `asleepUnspecified` for total søvntid |
 | SpO₂ | `oxygenSaturation` | Rå målinger når tilgjengelig, ellers daglig gjennomsnitt |
 | Respirasjon | `respiratoryRate` | Daglig gjennomsnitt med min/maks/siste i metadata |
@@ -31,7 +31,7 @@ Dette bevarer total søvntid, men er ikke en rekonstruksjon av når hvert stadiu
 
 ## HRV-nøyaktighet
 
-Garmin beskriver RMSSD som standardmålet for HRV-status. Apple har både SDNN og RMSSD; Gasync bruker kun RMSSD-typen på iOS 27. Det gjøres ingen matematisk konvertering mellom RMSSD og SDNN.
+Garmin beskriver RMSSD som standardmålet for HRV-status. Apple har både SDNN og RMSSD; Gasync bruker kun RMSSD og aldri SDNN som erstatning. Appen slår opp RMSSD-typen når den kjører. Hvis telefonens HealthKit ikke eksponerer den, hoppes både HRV-henting og HRV-eksport over mens andre datatyper synkroniseres. Dette gjelder normalt iOS 26. Om en app bygget med Xcode 26 kan skrive RMSSD på en iOS 27-telefon, må verifiseres på den fysiske telefonen.
 
 ## Ikke eksportert i denne versjonen
 

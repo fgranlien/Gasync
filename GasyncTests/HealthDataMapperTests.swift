@@ -43,6 +43,16 @@ final class HealthDataMapperTests: XCTestCase {
         })
     }
 
+    func testSkipsHRVWhenRMSSDIsUnsupported() throws {
+        let chart: GarminHRVChart = try decode(#"{"startTimestampGMT":"2026-08-30T22:00:00.000","endTimestampGMT":"2026-08-31T06:00:00.000","hrvSummary":{"calendarDate":"2026-08-30","lastNightAvg":44}}"#)
+        var data = GarminSyncData()
+        data.hrv = [chart]
+
+        let samples = HealthDataMapper(calendar: calendar, now: now, includeHRV: false).map(data)
+
+        XCTAssertTrue(samples.isEmpty)
+    }
+
     func testMapsSleepWithoutInventingStageTimestamps() throws {
         let sleep: GarminSleep = try decode(#"{"id":99,"calendarDate":"2026-08-30","sleepTimeSeconds":25200,"sleepStartTimestampGMT":"2026-08-30T22:00:00.000","sleepEndTimestampGMT":"2026-08-31T06:00:00.000","deepSleepSeconds":5400,"lightSleepSeconds":14400,"remSleepSeconds":5400,"awakeSleepSeconds":3600}"#)
         var data = GarminSyncData()

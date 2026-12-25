@@ -29,7 +29,11 @@ struct SettingsView: View {
                 }
 
                 Section("Datakvalitet") {
-                    Text("HRV eksporteres som RMSSD til HealthKit på iOS 27. Ikke bland disse verdiene med SDNN.")
+                    if viewModel.supportsHRV {
+                        Text("HRV eksporteres som RMSSD til HealthKit på iOS 27. Ikke bland disse verdiene med SDNN.")
+                    } else {
+                        Text("HRV kan ikke eksporteres på denne iOS-versjonen fordi Apple Helse mangler RMSSD-typen. Andre kompatible data synkroniseres som normalt.")
+                    }
                     Text("Garmins søvnsammendrag har stage-totaler uten tidsstempler. Gasync bevarer total søvntid som uspesifisert søvn og lagrer stage-totalene som metadata, ikke som fabrikkerte stadier.")
                     Text("Body Battery, stress og andre Garmin-score uten presis HealthKit-type vises ikke som egne Apple Helse-målinger.")
                 }

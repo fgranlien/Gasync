@@ -1,6 +1,16 @@
 import Foundation
 import HealthKit
 
+enum HealthKitCapabilities {
+    static var rmSSDIdentifier: HKQuantityTypeIdentifier {
+        HKQuantityTypeIdentifier(rawValue: "HKQuantityTypeIdentifierHeartRateVariabilityRMSSD")
+    }
+
+    static var supportsRMSSD: Bool {
+        HKQuantityType.quantityType(forIdentifier: rmSSDIdentifier) != nil
+    }
+}
+
 protocol HealthDataStore: Sendable {
     func requestAuthorization() async throws -> Bool
     func save(_ samples: [HealthSample]) async throws -> HealthSaveResult
@@ -98,7 +108,7 @@ actor HealthKitStore: HealthDataStore {
         guard let start = samples.map(\.start).min(), let end = samples.map(\.end).max() else {
             return []
         }
-        let types = Set(samples.map { sampleType(for: $0) })
+        let types = Set(try samples.map { try sampleType(for: $0) })
         var result: [HKSample] = []
         for type in types {
             let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
@@ -203,10 +213,13 @@ actor HealthKitStore: HealthDataStore {
         return nil
     }
 
-    private func sampleType(for sample: HealthSample) -> HKSampleType {
+    private func sampleType(for sample: HealthSample) throws -> HKSampleType {
         switch sample {
         case .quantity(let sample):
-            return quantityType(for: sample.kind) ?? HKQuantityType(.stepCount)
+            guard let type = quantityType(for: sample.kind) else {
+                throw HealthStoreError.invalidSample("HealthKit-typen \(sample.kind.rawValue) er ikke tilgjengelig på denne iOS-versjonen.")
+            }
+            return type
         case .sleep:
             return HKCategoryType(.sleepAnalysis)
         case .workout:
@@ -221,7 +234,7 @@ actor HealthKitStore: HealthDataStore {
         case .activeEnergy: identifier = .activeEnergyBurned
         case .restingHeartRate: identifier = .restingHeartRate
         case .heartRate: identifier = .heartRate
-        case .hrvRMSSD: identifier = .heartRateVariabilityRMSSD
+        case .hrvRMSSD: identifier = HealthKitCapabilities.rmSSDIdentifier
         case .oxygenSaturation: identifier = .oxygenSaturation
         case .respiratoryRate: identifier = .respiratoryRate
         case .bodyMass: identifier = .bodyMass
@@ -268,7 +281,7 @@ actor HealthKitStore: HealthDataStore {
             .activeEnergyBurned,
             .restingHeartRate,
             .heartRate,
-            .heartRateVariabilityRMSSD,
+            HealthKitCapabilities.rmSSDIdentifier,
             .oxygenSaturation,
             .respiratoryRate,
             .bodyMass,

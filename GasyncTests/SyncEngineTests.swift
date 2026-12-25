@@ -22,10 +22,25 @@ final class SyncEngineTests: XCTestCase {
         let saved = await healthStore.savedSamples
         XCTAssertTrue(saved.isEmpty)
     }
+
+    func testSkipsHRVRequestsWhenRMSSDIsUnsupported() async throws {
+        let client = MockGarminDataClient()
+        let healthStore = MockHealthDataStore()
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let now = GarminDateParser.parse("2026-08-31T12:00:00")!
+        let engine = SyncEngine(client: client, healthStore: healthStore, includeHRV: false, calendar: calendar, now: { now })
+
+        _ = try await engine.sync(days: 1)
+
+        let requestCount = await client.hrvRequests
+        XCTAssertEqual(requestCount, 0)
+    }
 }
 
 actor MockGarminDataClient: GarminDataClient {
     private(set) var dailyRanges: [(String, String)] = []
+    private(set) var hrvRequests = 0
 
     func fetchDailySummaries(startDate: String, endDate: String) async throws -> [GarminDailySummary] {
         dailyRanges.append((startDate, endDate))
@@ -33,7 +48,10 @@ actor MockGarminDataClient: GarminDataClient {
     }
 
     func fetchSleep(date: String) async throws -> GarminSleep? { nil }
-    func fetchHRV(date: String) async throws -> GarminHRVChart? { nil }
+    func fetchHRV(date: String) async throws -> GarminHRVChart? {
+        hrvRequests += 1
+        return nil
+    }
     func fetchHeartRate(date: String) async throws -> GarminDailyHeartRate? { nil }
     func fetchSpO2(date: String) async throws -> GarminDailySpO2? { nil }
     func fetchWeights(startDate: String, endDate: String) async throws -> [GarminWeightMeasurement] { [] }

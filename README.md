@@ -16,8 +16,8 @@ Se [docs/data-mapping.md](docs/data-mapping.md) for nøyaktig datadekning og beg
 
 ## Krav
 
-- Mac med Xcode 27 eller nyere
-- iPhone med iOS 27 eller nyere
+- Mac med Xcode 26 eller nyere. Xcode 27 krever Apple silicon; på en Intel-Mac bruker du Xcode 26 med en macOS-versjon som støttes.
+- iPhone med iOS 26 eller nyere. HRV krever at HealthKit på telefonen har RMSSD-typen, normalt iOS 27 eller nyere.
 - Garmin Connect Personal API-nøkkel opprettet i Garmin Connect
 - Apple Developer-team for signering på fysisk enhet
 
@@ -26,9 +26,9 @@ Garmin Personal API er kun for egne data og personlig, ikke-kommersiell bruk. Ko
 ## Kom i gang
 
 1. Opprett en nøkkel på [Garmin Connect Personal API Tokens](https://connect.garmin.com/app/settings/personalApiToken).
-2. Åpne `Gasync.xcodeproj` i Xcode 27.
+2. Åpne `Gasync.xcodeproj` i Xcode 26 eller Xcode 27.
 3. Velg utviklingsteam under **Signing & Capabilities**. Endre bundle identifier hvis `no.fgranlien.Gasync` ikke kan brukes av teamet. Hvis bundle identifier endres, må også `no.fgranlien.Gasync.sync` endres i `Gasync/Info.plist` og `BackgroundSyncManager.swift`.
-4. Kjør appen på en iPhone med iOS 27.
+4. Kjør appen på en iPhone med iOS 26 eller nyere. HRV synkroniseres bare når telefonen støtter RMSSD.
 5. Lim inn API-nøkkelen under **Innstillinger**. Nøkkelen vises ikke igjen etter lagring.
 6. Velg periode og trykk **Synkroniser nå**. Gi appen tilgang til alle forespurte HealthKit-typer.
 
@@ -51,7 +51,7 @@ Statisk prosjektvalidering uten Xcode:
 python3 scripts/validate_project.py
 ```
 
-GitHub Actions kjører samme validator samt `xcodebuild test` på `xcode-27`-runneren for pushes og pull requests. Workflowen ligger i `.github/workflows/ci.yml`.
+GitHub Actions kjører samme validator samt `xcodebuild test` med både Xcode 26 på Intel og Xcode 27 for pushes og pull requests. Workflowen ligger i `.github/workflows/ci.yml`.
 
 ## Arkitektur
 
@@ -67,7 +67,7 @@ Bare prøver med Gasyncs egne metadata og appens HealthKit-kilde leses ved dedup
 
 ## Viktige begrensninger
 
-- HRV bruker HealthKit-typen `heartRateVariabilityRMSSD`, som krever iOS 27. Verdiene må ikke blandes med SDNN.
+- HRV bruker kun HealthKit-typen `heartRateVariabilityRMSSD` og aldri SDNN som erstatning. Typen slås opp når appen kjører; uten støtte hoppes HRV over. Om et Xcode 26-bygg kan bruke RMSSD på en iOS 27-telefon, må verifiseres på fysisk enhet.
 - Garmin Personal API gir søvnstadier som totaler, ikke tidsstemplede stadier. Gasync skriver hele sengevinduet som `inBed` og total søvntid som ett end-justert `asleepUnspecified`-sample. Stage-totaler ligger i metadata; appen fabrikkerer ikke separate stadier.
 - Body Battery, stress, sleep score og treningsberedskap har ikke presise HealthKit-typer og eksporteres ikke som egne målinger.
 - Aktiviteter eksporteres foreløpig som sammendrag. GPS-ruter og detaljerte puls-/effektserier fra FIT-filer er ikke implementert.
